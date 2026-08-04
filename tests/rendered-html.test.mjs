@@ -48,5 +48,6 @@ test("uses the approved video for Argus and Visvajna", async () => {
 
   assert.match(page, /video:\s*"\/characters\/argus-visvajna\.mp4"/);
   assert.match(page, /<video[\s\S]*autoPlay[\s\S]*muted[\s\S]*loop[\s\S]*playsInline/);
-  assert.match(page, /poster=\{member\.image\}/);
+  assert.doesNotMatch(page, /argus-visvajna\.jpg/);
+  assert.doesNotMatch(page, /poster=\{member\.image\}/);
 });

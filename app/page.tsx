@@ -83,7 +83,6 @@ const family = [
       "Research, financial education, markets, business analysis, silver, precious metals, risk, liquidity, knowledge, and protection.",
     symbol: "⊙",
     tone: "silver",
-    image: "/characters/argus-visvajna.jpg",
     video: "/characters/argus-visvajna.mp4",
   },
 ];
@@ -165,11 +164,10 @@ export default function Home() {
           {family.map((member) => (
             <article className={`app-card ${member.tone}`} key={member.greek}>
               <div className="portrait-wrap">
-                {member.video ? (
+                {"video" in member ? (
                   <video
                     className="app-portrait"
                     src={member.video}
-                    poster={member.image}
                     aria-label={`${member.greek} and ${member.indian} combined as one mythic individual`}
                     autoPlay
                     muted
