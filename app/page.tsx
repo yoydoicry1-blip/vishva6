@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const family = [
   {
     number: "01",
@@ -87,7 +89,10 @@ const family = [
 
 export default function Home() {
   return (
-    <main>
+    <>
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
       <nav className="nav" aria-label="Main navigation">
         <a className="brand" href="#top" aria-label="Vishvakarma home">
           <span className="brand-mark">V</span>
@@ -98,15 +103,17 @@ export default function Home() {
         </a>
       </nav>
 
+      <main id="main-content" tabIndex={-1}>
       <section className="hero" id="top">
         <div className="hero-layout">
-          <img
+          <Image
             className="hero-art"
             src="/vishvakarma-workshop.png"
             alt="Vishvakarma emblem surrounded by six illuminated symbols"
-            width="872"
-            height="430"
-            fetchPriority="high"
+            width={872}
+            height={430}
+            sizes="(max-width: 950px) calc(100vw - 44px), 55vw"
+            preload
           />
           <div className="hero-story">
             <div className="eyebrow">POWER · KNOWLEDGE · PURPOSE</div>
@@ -157,12 +164,13 @@ export default function Home() {
           {family.map((member) => (
             <article className={`app-card ${member.tone}`} key={member.greek}>
               <div className="portrait-wrap">
-                <img
+                <Image
                   className="app-portrait"
                   src={member.image}
                   alt={`${member.greek} and ${member.indian} combined as one mythic individual`}
-                  width="1254"
-                  height="1254"
+                  width={1254}
+                  height={1254}
+                  sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 950px) 45vw, 30vw"
                   loading="lazy"
                 />
                 <div className="card-top">
@@ -173,16 +181,23 @@ export default function Home() {
                 </div>
               </div>
               <div className="card-content">
-                <div className="names">
-                  <h3>{member.greek}</h3>
-                  <span className="name-divider">/</span>
-                  <h3>{member.indian}</h3>
-                </div>
+                <h3 className="names">
+                  <span>{member.greek}</span>
+                  <span className="name-divider" aria-hidden="true">
+                    /
+                  </span>
+                  <span>{member.indian}</span>
+                </h3>
                 <p className="app-title">{member.title}</p>
                 <p className="app-command">{member.command}</p>
                 <p className="app-description">{member.description}</p>
                 <details>
-                  <summary>Explore its domain</summary>
+                  <summary>
+                    Explore its domain
+                    <span className="sr-only">
+                      {` for ${member.greek} and ${member.indian}`}
+                    </span>
+                  </summary>
                   <p>{member.domains}</p>
                 </details>
                 <div className="status">
@@ -194,6 +209,7 @@ export default function Home() {
           ))}
         </div>
       </section>
+      </main>
 
       <footer>
         <a className="brand" href="#top" aria-label="Vishvakarma home">
@@ -203,6 +219,6 @@ export default function Home() {
         <p>Six AI applications. One evolving workshop.</p>
         <a href="#top">Return to top ↑</a>
       </footer>
-    </main>
+    </>
   );
 }

@@ -22,6 +22,23 @@ test("keeps names and image dimensions accurate", async () => {
 
   assert.match(page, /greek:\s*"ZEUS"/);
   assert.doesNotMatch(page, /greek:\s*"ZUES"/);
-  assert.match(page, /width="872"[\s\S]*height="430"/);
-  assert.match(page, /width="1254"[\s\S]*height="1254"/);
+  assert.match(page, /width=\{872\}[\s\S]*height=\{430\}/);
+  assert.match(page, /width=\{1254\}[\s\S]*height=\{1254\}/);
+});
+
+test("keeps accessibility and responsive-image safeguards", async () => {
+  const [page, layout, css] = await Promise.all([
+    source("app/page.tsx"),
+    source("app/layout.tsx"),
+    source("app/globals.css"),
+  ]);
+
+  assert.match(page, /import Image from "next\/image"/);
+  assert.match(page, /className="skip-link"/);
+  assert.match(page, /<main id="main-content" tabIndex=\{-1\}>/);
+  assert.match(page, /<h3 className="names">/);
+  assert.match(page, /className="sr-only"/);
+  assert.doesNotMatch(layout, /next\/font\/google/);
+  assert.match(css, /:focus-visible/);
+  assert.doesNotMatch(css, /animation:\s*portrait-drift/);
 });
