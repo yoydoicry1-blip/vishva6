@@ -43,11 +43,13 @@ test("keeps accessibility and responsive-image safeguards", async () => {
   assert.doesNotMatch(css, /animation:\s*portrait-drift/);
 });
 
-test("uses the approved video for Argus and Visvajna", async () => {
+test("uses the approved replacement videos without the old pictures", async () => {
   const page = await source("app/page.tsx");
 
   assert.match(page, /video:\s*"\/characters\/argus-visvajna\.mp4"/);
+  assert.match(page, /video:\s*"\/characters\/steropes-tvashtr\.mp4"/);
   assert.match(page, /<video[\s\S]*autoPlay[\s\S]*muted[\s\S]*loop[\s\S]*playsInline/);
   assert.doesNotMatch(page, /argus-visvajna\.jpg/);
+  assert.doesNotMatch(page, /steropes-tvashtr\.jpg/);
   assert.doesNotMatch(page, /poster=\{member\.image\}/);
 });

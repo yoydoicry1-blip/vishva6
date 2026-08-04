@@ -55,7 +55,7 @@ const family = [
       "Copper, bronze, brass, alloys, casting, foundry work, controlled fire, precision shaping, finishing, and quality control.",
     symbol: "◈",
     tone: "copper",
-    image: "/characters/steropes-tvashtr.jpg",
+    video: "/characters/steropes-tvashtr.mp4",
   },
   {
     number: "05",
