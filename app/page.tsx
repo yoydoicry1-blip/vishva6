@@ -41,7 +41,7 @@ const family = [
       "Iron, steel, blacksmithing, welding, heavy fabrication, machinery, repair, workshops, production, and manufacturing.",
     symbol: "ϟ",
     tone: "ember",
-    image: "/characters/brontes-manu.jpg",
+    video: "/characters/brontes-manu.mp4",
   },
   {
     number: "04",
