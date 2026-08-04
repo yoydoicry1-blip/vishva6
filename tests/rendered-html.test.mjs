@@ -17,13 +17,12 @@ test("uses the production domain for canonical and social metadata", async () =>
   assert.doesNotMatch(layout, /yoydoicry\.here\.now/);
 });
 
-test("keeps names and image dimensions accurate", async () => {
+test("keeps names and hero image dimensions accurate", async () => {
   const page = await source("app/page.tsx");
 
   assert.match(page, /greek:\s*"ZEUS"/);
   assert.doesNotMatch(page, /greek:\s*"ZUES"/);
   assert.match(page, /width=\{872\}[\s\S]*height=\{430\}/);
-  assert.match(page, /width=\{1254\}[\s\S]*height=\{1254\}/);
 });
 
 test("keeps accessibility and responsive-image safeguards", async () => {
@@ -51,11 +50,13 @@ test("uses the approved replacement videos without the old pictures", async () =
   assert.match(page, /video:\s*"\/characters\/brontes-manu\.mp4"/);
   assert.match(page, /video:\s*"\/characters\/briareus-maya\.mp4"/);
   assert.match(page, /video:\s*"\/characters\/zeus-vishvakarma\.mp4"/);
+  assert.match(page, /video:\s*"\/characters\/arges-shilpi\.mp4"/);
   assert.match(page, /<video[\s\S]*autoPlay[\s\S]*muted[\s\S]*loop[\s\S]*playsInline/);
   assert.doesNotMatch(page, /argus-visvajna\.jpg/);
   assert.doesNotMatch(page, /steropes-tvashtr\.jpg/);
   assert.doesNotMatch(page, /brontes-manu\.jpg/);
   assert.doesNotMatch(page, /briareus-maya\.jpg/);
   assert.doesNotMatch(page, /zues-vishvakarma\.jpg/);
+  assert.doesNotMatch(page, /arges-shilpi\.jpg/);
   assert.doesNotMatch(page, /poster=\{member\.image\}/);
 });

@@ -69,7 +69,7 @@ const family = [
       "Stone selection, carving, sculpture, masonry, sacred geometry, architecture, monuments, restoration, and preservation.",
     symbol: "◆",
     tone: "stone",
-    image: "/characters/arges-shilpi.jpg",
+    video: "/characters/arges-shilpi.mp4",
   },
   {
     number: "06",
@@ -164,28 +164,16 @@ export default function Home() {
           {family.map((member) => (
             <article className={`app-card ${member.tone}`} key={member.greek}>
               <div className="portrait-wrap">
-                {"video" in member ? (
-                  <video
-                    className="app-portrait"
-                    src={member.video}
-                    aria-label={`${member.greek} and ${member.indian} combined as one mythic individual`}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="metadata"
-                  />
-                ) : (
-                  <Image
-                    className="app-portrait"
-                    src={member.image}
-                    alt={`${member.greek} and ${member.indian} combined as one mythic individual`}
-                    width={1254}
-                    height={1254}
-                    sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 950px) 45vw, 30vw"
-                    loading="lazy"
-                  />
-                )}
+                <video
+                  className="app-portrait"
+                  src={member.video}
+                  aria-label={`${member.greek} and ${member.indian} combined as one mythic individual`}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                />
                 <div className="card-top">
                   <span className="app-number">{member.number}</span>
                   <span className="app-symbol" aria-hidden="true">
