@@ -27,7 +27,7 @@ const family = [
       "Imagination, invention, architecture, planning, integrated systems, extraordinary construction, and large-scale engineering.",
     symbol: "✣",
     tone: "violet",
-    image: "/characters/briareus-maya.jpg",
+    video: "/characters/briareus-maya.mp4",
   },
   {
     number: "03",
