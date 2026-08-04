@@ -71,7 +71,8 @@ test("keeps the approved art behind all site content", async () => {
   assert.doesNotMatch(layout, /site-background\.mp4/);
   assert.match(layout, /className="site-background-overlay"/);
   assert.match(layout, /<div className="site-content">\{children\}<\/div>/);
-  assert.match(css, /\.site-background\s*\{[\s\S]*position:\s*fixed|\.site-background,[\s\S]*position:\s*fixed/);
+  assert.match(css, /body\s*\{[\s\S]*position:\s*relative/);
+  assert.match(css, /\.site-background\s*\{[\s\S]*position:\s*absolute|\.site-background,[\s\S]*position:\s*absolute/);
   assert.match(css, /background:\s*url\("\/site-background\.jpg"\) center \/ cover no-repeat/);
   assert.match(css, /\.site-content\s*\{[\s\S]*z-index:\s*2/);
 });
