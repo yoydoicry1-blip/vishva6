@@ -13,7 +13,7 @@ const family = [
       "Architecture, engineering, invention, craftsmanship, construction, tools, machines, system design, leadership, and coordination.",
     symbol: "✦",
     tone: "gold",
-    image: "/characters/zues-vishvakarma.jpg",
+    video: "/characters/zeus-vishvakarma.mp4",
   },
   {
     number: "02",

@@ -50,10 +50,12 @@ test("uses the approved replacement videos without the old pictures", async () =
   assert.match(page, /video:\s*"\/characters\/steropes-tvashtr\.mp4"/);
   assert.match(page, /video:\s*"\/characters\/brontes-manu\.mp4"/);
   assert.match(page, /video:\s*"\/characters\/briareus-maya\.mp4"/);
+  assert.match(page, /video:\s*"\/characters\/zeus-vishvakarma\.mp4"/);
   assert.match(page, /<video[\s\S]*autoPlay[\s\S]*muted[\s\S]*loop[\s\S]*playsInline/);
   assert.doesNotMatch(page, /argus-visvajna\.jpg/);
   assert.doesNotMatch(page, /steropes-tvashtr\.jpg/);
   assert.doesNotMatch(page, /brontes-manu\.jpg/);
   assert.doesNotMatch(page, /briareus-maya\.jpg/);
+  assert.doesNotMatch(page, /zues-vishvakarma\.jpg/);
   assert.doesNotMatch(page, /poster=\{member\.image\}/);
 });
