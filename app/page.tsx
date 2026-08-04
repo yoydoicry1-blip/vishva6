@@ -1,7 +1,7 @@
 const family = [
   {
     number: "01",
-    greek: "ZUES",
+    greek: "ZEUS",
     indian: "VISHVAKARMA",
     title: "Father & Master Creator",
     command: "CREATE · DESIGN · COMMAND · COORDINATE",
@@ -104,6 +104,9 @@ export default function Home() {
             className="hero-art"
             src="/vishvakarma-workshop.png"
             alt="Vishvakarma emblem surrounded by six illuminated symbols"
+            width="872"
+            height="430"
+            fetchPriority="high"
           />
           <div className="hero-story">
             <div className="eyebrow">POWER · KNOWLEDGE · PURPOSE</div>
@@ -158,6 +161,8 @@ export default function Home() {
                   className="app-portrait"
                   src={member.image}
                   alt={`${member.greek} and ${member.indian} combined as one mythic individual`}
+                  width="1254"
+                  height="1254"
                   loading="lazy"
                 />
                 <div className="card-top">
@@ -181,7 +186,7 @@ export default function Home() {
                   <p>{member.domains}</p>
                 </details>
                 <div className="status">
-                  <span className="status-dot" />
+                  <span className="status-dot" aria-hidden="true" />
                   In development
                 </div>
               </div>
@@ -191,7 +196,7 @@ export default function Home() {
       </section>
 
       <footer>
-        <a className="brand" href="#top">
+        <a className="brand" href="#top" aria-label="Vishvakarma home">
           <span className="brand-mark">V</span>
           <span>VISHVAKARMA</span>
         </a>
