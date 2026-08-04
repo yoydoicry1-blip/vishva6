@@ -43,7 +43,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <div className="site-background" aria-hidden="true" />
+        <div className="site-background-overlay" aria-hidden="true" />
+        <div className="site-content">{children}</div>
+      </body>
     </html>
   );
 }

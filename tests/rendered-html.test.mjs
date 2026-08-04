@@ -60,3 +60,18 @@ test("uses the approved replacement videos without the old pictures", async () =
   assert.doesNotMatch(page, /arges-shilpi\.jpg/);
   assert.doesNotMatch(page, /poster=\{member\.image\}/);
 });
+
+test("keeps the approved art behind all site content", async () => {
+  const [layout, css] = await Promise.all([
+    source("app/layout.tsx"),
+    source("app/globals.css"),
+  ]);
+
+  assert.match(layout, /<div className="site-background" aria-hidden="true" \/>/);
+  assert.doesNotMatch(layout, /site-background\.mp4/);
+  assert.match(layout, /className="site-background-overlay"/);
+  assert.match(layout, /<div className="site-content">\{children\}<\/div>/);
+  assert.match(css, /\.site-background\s*\{[\s\S]*position:\s*fixed|\.site-background,[\s\S]*position:\s*fixed/);
+  assert.match(css, /background:\s*url\("\/site-background\.jpg"\) center \/ cover no-repeat/);
+  assert.match(css, /\.site-content\s*\{[\s\S]*z-index:\s*2/);
+});
