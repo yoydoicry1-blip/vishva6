@@ -42,3 +42,11 @@ test("keeps accessibility and responsive-image safeguards", async () => {
   assert.match(css, /:focus-visible/);
   assert.doesNotMatch(css, /animation:\s*portrait-drift/);
 });
+
+test("uses the approved video for Argus and Visvajna", async () => {
+  const page = await source("app/page.tsx");
+
+  assert.match(page, /video:\s*"\/characters\/argus-visvajna\.mp4"/);
+  assert.match(page, /<video[\s\S]*autoPlay[\s\S]*muted[\s\S]*loop[\s\S]*playsInline/);
+  assert.match(page, /poster=\{member\.image\}/);
+});
