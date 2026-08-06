@@ -218,6 +218,7 @@ export default function Home() {
           <span>VISHVAKARMA</span>
         </a>
         <p>Six AI applications. One evolving workshop.</p>
+        <a href="mailto:zeusvakarma@outlook.com">zeusvakarma@outlook.com</a>
         <a href="#top">Return to top ↑</a>
       </footer>
     </>
